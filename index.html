@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zee Glam Studio | Book Now</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff9f6;
+  color: #352832;
+}
+header {
+  background: linear-gradient(135deg,#493143,#93657e);
+  color: white;
+  text-align: center;
+  padding: 55px 20px;
+}
+header h1 {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  margin: 12px 0;
+}
+header p { letter-spacing: 2px; }
+.container {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+.panel {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  margin-bottom: 22px;
+  box-shadow: 0 5px 20px #50304412;
+}
+h2 {
+  font-family: Georgia, serif;
+  color: #71475e;
+}
+.services {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.service {
+  background: #fbf1f5;
+  padding: 15px;
+  border-radius: 12px;
+}
+.service strong { color: #70475d; }
+label {
+  display: block;
+  margin: 15px 0 6px;
+  font-weight: bold;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dfcbd5;
+  border-radius: 9px;
+  font-size: 15px;
+  background: white;
+}
+textarea { min-height: 75px; }
+button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 16px;
+  border: none;
+  border-radius: 10px;
+  background: #71475e;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+button:active { opacity: .8; }
+.small {
+  color: #82747b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #82747b;
+  font-size: 13px;
+}
+@media(max-width:450px) {
+  .services { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <p>BEAUTY • CARE • CONFIDENCE</p>
+  <h1>Zee Glam Studio</h1>
+  <p>Your beauty, our passion.</p>
+</header>
+
+<div class="container">
+
+<section class="panel">
+  <h2>Our Services</h2>
+  <div class="services">
+    <div class="service">
+      <strong>Braids</strong>
+      <p>Estimated time: 2 hours</p>
+    </div>
+    <div class="service">
+      <strong>Hair Wash</strong>
+      <p>Estimated time: 30 minutes</p>
+    </div>
+    <div class="service">
+      <strong>Hair Treatments</strong>
+      <p>Estimated time: 45 minutes</p>
+    </div>
+    <div class="service">
+      <strong>Nails / Manicure</strong>
+      <p>Estimated time: 45 minutes</p>
+    </div>
+    <div class="service">
+      <strong>Pedicure</strong>
+      <p>Estimated time: 45 minutes</p>
+    </div>
+  </div>
+  <p class="small">Times are examples and can be adjusted by the salon.</p>
+</section>
+
+<section class="panel">
+  <h2>Book Your Appointment</h2>
+
+  <form id="bookingForm">
+
+    <label for="service">Choose a service</label>
+    <select id="service" required>
+      <option value="">Select a service</option>
+      <option>Braids</option>
+      <option>Hair Wash</option>
+      <option>Hair Treatments</option>
+      <option>Nails / Manicure</option>
+      <option>Pedicure</option>
+    </select>
+
+    <label for="date">Preferred appointment date</label>
+    <input type="date" id="date" required>
+
+    <label for="time">Preferred appointment time</label>
+    <input type="time" id="time" required>
+
+    <label for="name">Your full name</label>
+    <input type="text" id="name"
+      placeholder="Enter your name" required>
+
+    <label for="phone">Your phone number</label>
+    <input type="tel" id="phone"
+      placeholder="Enter your phone number" required>
+
+    <label for="notes">Additional requests (optional)</label>
+    <textarea id="notes"
+      placeholder="Tell us anything else we should know"></textarea>
+
+    <button type="submit">REQUEST APPOINTMENT</button>
+
+    <p class="small">
+      This is a booking request. Your appointment is only
+      confirmed once the salon responds. Availability is
+      not yet checked automatically.
+    </p>
+
+  </form>
+</section>
+</div>
+
+<footer>
+  Zee Glam Studio<br>
+  Beauty begins with you. 🤎
+</footer>
+
+<script>
+const dateField = document.getElementById("date");
+
+const now = new Date();
+const localDate = new Date(
+  now.getTime() - now.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateField.min = localDate;
+
+// Add the salon's approved WhatsApp business number here
+// using country code, without + or spaces.
+// Do not publish a personal number without permission.
+const salonWhatsAppNumber = "";
+
+document.getElementById("bookingForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  if (!salonWhatsAppNumber) {
+    alert("Booking form test successful! WhatsApp will be connected after the salon contact is configured.");
+    return;
+  }
+
+  const message =
+`Hello Zee Glam Studio!
+
+I would like to request an appointment.
+
+Service: ${document.getElementById("service").value}
+Date: ${dateField.value}
+Time: ${document.getElementById("time").value}
+Name: ${document.getElementById("name").value}
+Phone: ${document.getElementById("phone").value}
+Additional requests: ${document.getElementById("notes").value || "None"}`;
+
+  window.open(
+    "https://wa.me/" + salonWhatsAppNumber +
+    "?text=" + encodeURIComponent(message),
+    "_blank"
+  );
+});
+</script>
+
+</body>
+</html>
